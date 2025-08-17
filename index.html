@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema TCC - RPG v5.1</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h1>Sistema TCC</h1>
+                <span class="version">v5.1</span>
+            </div>
+            <button class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link">Início</a></li>
+                <li><a href="#chapter1" class="nav-link">Criação de Ficha</a></li>
+                <li><a href="#chapter2" class="nav-link">Perícias</a></li>
+                <li><a href="#chapter3" class="nav-link">Poderes Gerais</a></li>
+                <li><a href="#chapter4" class="nav-link">Equipamentos</a></li>
+                <li><a href="#chapter5" class="nav-link">Habilidades</a></li>
+                <li><a href="#chapter6" class="nav-link">Aliados</a></li>
+                <li><a href="#chapter7" class="nav-link">Condições</a></li>
+                <li><a href="#chapter8" class="nav-link">Regras Gerais</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1 class="hero-title">Sistema TCC</h1>
+                    <p class="hero-subtitle">Versão 5.1</p>
+                    <div class="hero-info">
+                        <p><strong>OFERECIMENTO:</strong> TCC GROUP</p>
+                        <p><strong>CRIADORES:</strong> SHIRO / DUH / YOTA</p>
+                        <p><strong>CONTATO:</strong> TccGroup@gmail.com</p>
+                    </div>
+                    <div class="quick-nav">
+                        <h3>Navegação Rápida</h3>
+                        <div class="quick-nav-grid">
+                            <a href="#chapter1" class="quick-nav-card">
+                                <h4>Criação de Ficha</h4>
+                                <p>Atributos, Status, Classes e Trilhas</p>
+                            </a>
+                            <a href="#chapter2" class="quick-nav-card">
+                                <h4>Perícias</h4>
+                                <p>Sistema completo de perícias</p>
+                            </a>
+                            <a href="#chapter3" class="quick-nav-card">
+                                <h4>Poderes Gerais</h4>
+                                <p>Habilidades especiais dos personagens</p>
+                            </a>
+                            <a href="#chapter4" class="quick-nav-card">
+                                <h4>Equipamentos</h4>
+                                <p>Armas, armaduras e itens</p>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapter 1: Criação de Ficha -->
+        <section id="chapter1" class="section">
+            <div class="container">
+                <h2 class="chapter-title">Capítulo 1 – Criação de Ficha</h2>
+                
+                <div class="content-grid">
+                    <div class="content-card">
+                        <h3>Atributos</h3>
+                        <p>Todos os jogadores possuem cinco atributos básicos: <strong>Força, Agilidade, Vigor, Intelecto e Presença</strong>. Cada um desses atributos é autoexplicativo.</p>
+                        
+                        <div class="info-box">
+                            <h4>Distribuição Inicial</h4>
+                            <ul>
+                                <li>Todos os atributos começam com <strong>1 ponto</strong></li>
+                                <li><strong>4 pontos adicionais</strong> para distribuir</li>
+                                <li>Pode diminuir 1 ponto para ganhar 1 extra</li>
+                                <li>Máximo de <strong>3 pontos</strong> na criação</li>
+                            </ul>
+                        </div>
+
+                        <div class="powers-section">
+                            <h4>Poderes dos Atributos (5 pontos)</h4>
+                            <div class="power-grid">
+                                <div class="power-item">
+                                    <strong class='agilidade'>AGILIDADE:</strong> Caso use reação de Esquiva ou falhe em teste de reflexo, ganha RD igual AGL.
+                                </div>
+                                <div class="power-item forca">
+                                    <strong class='forca'>FORÇA:</strong> Seu dano com ataques corpo a corpo aumentam em um grau.
+                                </div>
+                                <div class="power-item intelecto">
+                                    <strong class='intelecto'>INTELECTO:</strong> Escolha duas perícias, seu atributo base para elas muda pra INT.
+                                </div>
+                                <div class="power-item presenca">
+                                    <strong class='presenca'>PRESENÇA:</strong> Recebe uma passiva a cada nível de habilidade.
+                                </div>
+                                <div class="power-item vigor">
+                                    <strong class='vigor'>VIGOR:</strong> Recebe um bônus de +2 de PV por nível.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <h3>Status</h3>
+                        <p>Os status são diretamente ligados aos atributos já que escalam com eles.</p>
+                        
+                        <div class="status-grid">
+                            <div class="status-item pv">
+                                <strong>PV (Vida)</strong><br>
+                                Base de sua classe + VIGOR
+                            </div>
+                            <div class="status-item pe">
+                                <strong>PE (Energia)</strong><br>
+                                Base de sua classe + PRESENÇA
+                            </div>
+                            <div class="status-item pi">
+                                <strong>PI (Integridade)</strong><br>
+                                Base de sua classe + INTELECTO
+                            </div>
+                            <div class="status-item ca">
+                                <strong>CA (Classe de Armadura)</strong><br>
+                                Base de Equipamento + AGILIDADE
+                            </div>
+                            <div class="status-item mov">
+                                <strong>Mov (Movimento)</strong><br>
+                                8 (Base) + AGILIDADE
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="classes-section">
+                    <h3>Classes</h3>
+                    <div class="classes-grid">
+                        <div class="class-card combatente">
+                            <h4>⚔️ Combatente</h4>
+                            <p>Focado inteiramente em combate, seja como Tank ou DPS. Muita vida e muito dano são suas características.</p>
+                            
+                            <div class="class-stats">
+                                <div class="stat-row">
+                                    <span class="highlight">PV (Vida):</span> <span>25 Base, 5 por nível</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="highlight">PE (Energia):</span> <span>3 Base, 1 por nível</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="highlight">PI (Integridade):</span> <span>10 Base, 3 por nível</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="highlight">Perícias:</span> <span>4 (Base) + INT</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="highlight">Proficiência:</span> <span>Todo tipo de equipamento</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="highlight">Habilidades:</span> <span>1 poder geral e habilidade</span>
+                                </div>
+                            </div>
+
+                            <div class="class-tricks">
+                                <h5 class="highlight">Truques de Classe (Escolha 1 dos 3)</h5>
+                                <div class="trick-item combatente">
+                                    <strong class="highlight">Atributo Extra:</strong> +1 ponto para distribuir em atributos e pode superar o máximo de 3 inicial.
+                                </div>
+                                <div class="trick-item combatente">
+                                    <strong class="highlight">Melhoria de Status:</strong> +2 de PV e PE iniciais e +1 de ambos por nível.
+                                </div>
+                                <div class="trick-item combatente">
+                                    <strong class="highlight">Poderoso:</strong> Inicia com um poder geral à sua escolha.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="class-card especialista">
+                            <h4>🎯 Especialista</h4>
+                            <p>Focado na versatilidade, um equilíbrio das outras duas, podendo ser muito bem um suporte ou um DPS de segundo plano.</p>
+                            
+                            <div class="class-stats">
+                                <div class="stat-row">
+                                    <span>PV (Vida):</span> <span>20 Base, 4 por nível</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span>PE (Energia):</span> <span>4 Base, 2 por nível</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span>PI (Integridade):</span> <span>15 Base, 4 por nível</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span>Perícias:</span> <span>8 (Base) + INT</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span>Proficiência:</span> <span>Equipamento leve e médio</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span>Habilidades:</span> <span>2 habilidades</span>
+                                </div>
+                            </div>
+
+                            <div class="class-tricks">
+                                <h5 class="highlight">Truques de Classe (Escolha 1 dos 3)</h5>
+                                <div class="trick-item especialista">
+                                    <strong>Eclético:</strong> Pode gastar 2 PE para fazer um teste como se fosse treinado.
+                                </div>
+                                <div class="trick-item especialista">
+                                    <strong>Perito:</strong> Escolha duas perícias, você recebe +1d3 em testes dessa perícia.
+                                </div>
+                                <div class="trick-item especialista">
+                                    <strong>Reativo:</strong> Recebe +1 ação de defesa por rodada.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="class-card conjurador">
+                            <h4>🔮 Conjurador</h4>
+                            <p>Focado no uso de habilidades poderosas e do aprimoramento de suas mecânicas esotéricas. Brilha principalmente como um controlador.</p>
+                            
+                            <div class="class-stats">
+                                <div class="stat-row">
+                                    <span class="highlight">PV (Vida):</span> <span>15 Base, 3 por nível</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="highlight">PE (Energia):</span> <span>5 Base, 3 por nível</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="highlight">PI (Integridade):</span> <span>20 Base, 5 por nível</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="highlight">Perícias:</span> <span>6 (Base) + INT</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="highlight">Proficiência:</span> <span>Equipamentos Leves</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="highlight">Habilidades:</span> <span>2 Upgrades e Habilidades</span>
+                                </div>
+                            </div>
+
+                            <div class="class-tricks">
+                                <h5 class="highlight">Truques de Classe (Escolha 1 dos 3)</h5>
+                                <div class="trick-item conjurador">
+                                    <strong class="highlight">Conjuração Complexa:</strong> Recebe um bônus igual a PRE em sua DT de Habilidade.
+                                </div>
+                                <div class="trick-item conjurador">
+                                    <strong class="highlight">Amaldiçoado:</strong> Pode utilizar PRE ao invés de FOR ou AGL em testes de combate.
+                                </div>
+                                <div class="trick-item conjurador">
+                                    <strong class="highlight">Potencialização:</strong> Suas habilidades ganham o dobro de PRE em seus efeitos.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="level-table-section">
+                    <h3>Tabela de Nível / Evolução</h3>
+                    <div class="table-container">
+                        <table class="level-table">
+                            <thead>
+                                <tr>
+                                    <th>Nível</th>
+                                    <th>Recompensa</th>
+                                    <th>XP</th>
+                                    <th>Categoria</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>1</td><td>Classe / Trilha</td><td>0/300</td><td>Comum</td></tr>
+                                <tr><td>2</td><td>Habilidade (1° Nível) e Marca (Mecânica)</td><td>0/600</td><td>Comum</td></tr>
+                                <tr><td>3</td><td>Ataque Extra / Alvo Extra</td><td>0/900</td><td>Comum</td></tr>
+                                <tr><td>4</td><td>Aprimoramento de Habilidades</td><td>0/1200</td><td>Comum</td></tr>
+                                <tr><td>5</td><td>Atributo (+1 ponto) e Poder Geral</td><td>0/1500</td><td>Comum</td></tr>
+                                <tr><td>6</td><td>Trilha (2° Nível)</td><td>0/1800</td><td>Mediano</td></tr>
+                                <tr><td>7</td><td>Habilidade (2° Nível)</td><td>0/2100</td><td>Mediano</td></tr>
+                                <tr><td>8</td><td>Perícia (+6)</td><td>0/2400</td><td>Mediano</td></tr>
+                                <tr><td>9</td><td>Aprimoramento de Habilidades</td><td>0/2700</td><td>Mediano</td></tr>
+                                <tr><td>10</td><td>Atributo, Poder Geral e Versatilidade</td><td>0/3000</td><td>Mediano</td></tr>
+                                <tr><td>11</td><td>Aprimorar Classe / Multiclasse e Trilha (3° Nível)</td><td>0/3300</td><td>Avançado</td></tr>
+                                <tr><td>12</td><td>Habilidade (3° nível)</td><td>0/3600</td><td>Avançado</td></tr>
+                                <tr><td>13</td><td>Perícia (+8)</td><td>0/3900</td><td>Avançado</td></tr>
+                                <tr><td>14</td><td>Aprimoramento de Habilidades</td><td>0/4200</td><td>Avançado</td></tr>
+                                <tr><td>15</td><td>Atributo e Poder Geral</td><td>0/4500</td><td>Avançado</td></tr>
+                                <tr><td>16</td><td>Trilha (4° Nível)</td><td>0/4800</td><td>Supremo</td></tr>
+                                <tr><td>17</td><td>Habilidade (4° Nível)</td><td>0/5100</td><td>Supremo</td></tr>
+                                <tr><td>18</td><td>Perícia (+10)</td><td>0/5400</td><td>Supremo</td></tr>
+                                <tr><td>19</td><td>Aprimoramento de Habilidade</td><td>0/5700</td><td>Supremo</td></tr>
+                                <tr><td>20</td><td>Atributo e Poder Geral</td><td>0/6000</td><td>Supremo</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapter 2: Perícias -->
+        <section id="chapter2" class="section">
+            <div class="container">
+                <h2 class="chapter-title">Capítulo 2 – Perícias</h2>
+                
+                <div class="intro-text">
+                    <p>Baseado na sua classe, você ganha uma quantidade de perícias. Essas perícias são divididas entre 4 graus de aprimoramento: <strong>+4, +6, +8 e +10</strong>.</p>
+                </div>
+
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <h4>Acrobacia (AGL)</h4>
+                        <div class="skill-abilities">
+                            <div class="ability">
+                                <strong>Amortecer Queda (DT 15):</strong> Pode gastar reação para ignorar 5 de dano de queda. A cada 4 pontos excedentes, mais 5 de dano ignorados.
+                            </div>
+                            <div class="ability">
+                                <strong>Levantar (DT 20):</strong> Pode ficar em pé com uma ação livre em caso de sucesso.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-card">
+                        <h4>Adestramento (INT)</h4>
+                        <div class="skill-abilities">
+                            <div class="ability">
+                                <strong>Acalmar Animal (DT 20):</strong> Acalma um animal nervoso e deixa ele neutro ou prestativo.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-card">
+                        <h4>Atletismo (FOR)</h4>
+                        <div class="skill-abilities">
+                            <div class="ability">
+                                <strong>Corrida:</strong> Gaste ação completa. Corre resultado × 1,5 + deslocamento padrão. Turnos seguidos = valor de VIGOR.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-card">
+                        <h4>Diplomacia (PRE)</h4>
+                        <div class="skill-abilities">
+                            <div class="ability">
+                                <strong>Acalmar (DT 20):</strong> Estabiliza alguém do estado enlouquecendo. Recupera 1d4 + PRE de SAN.
+                            </div>
+                            <div class="ability">
+                                <strong>Mudar Atitude (Teste Oposto):</strong> Tenta acalmar alguém agressivo.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-card">
+                        <h4>Enganação (PRE)</h4>
+                        <div class="skill-abilities">
+                            <div class="ability">
+                                <strong>Disfarçar (Teste Oposto):</strong> Se passa por outra pessoa. Disfarces absurdos dão +4 ao oponente.
+                            </div>
+                            <div class="ability">
+                                <strong>Falsificar (DT Varia):</strong> Falsifica documentos. DT 16 base, aumenta com Percepção de quem verifica.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-card">
+                        <h4>Fortitude (VIG)</h4>
+                        <div class="skill-abilities">
+                            <div class="ability">
+                                <strong>Bloquear (Reação):</strong> Uma vez por rodada, soma valor de Fortitude em RD geral (exceto Mental).
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-card">
+                        <h4>Furtividade (AGL)</h4>
+                        <div class="skill-abilities">
+                            <div class="ability">
+                                <strong>Se esconder (Teste Oposto):</strong> Fica Furtivo contra quem falhar. Penalidade de -4d após atacar.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-card">
+                        <h4>Iniciativa (AGL)</h4>
+                        <div class="skill-abilities">
+                            <div class="ability">
+                                Define o quão rápido você é durante um combate.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-card">
+                        <h4>Intimidação (PRE)</h4>
+                        <div class="skill-abilities">
+                            <div class="ability">
+                                <strong>Assustar (Coagir):</strong> Teste contra vontade em alcance curto. Alvo fica abalado e faz o que quiser.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-card">
+                        <h4>Intuição (PRE)</h4>
+                        <div class="skill-abilities">
+                            <div class="ability">
+                                <strong>Perceber Mentira:</strong> Descobre se alguém está mentindo.
+                            </div>
+                            <div class="ability">
+                                <strong>Pressentimento:</strong> Analisa índole de pessoa ou estranheza de situação.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-card">
+                        <h4>Investigação (INT)</h4>
+                        <div class="skill-abilities">
+                            <div class="ability">
+                                <strong>Procurar (DT Varia):</strong> Examina local procurando por algo escondido, como pistas ou tesouros.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-card">
+                        <h4>Lutar (FOR)</h4>
+                        <div class="skill-abilities">
+                            <div class="ability">
+                                <strong>Atacar:</strong> Ação de ataque contra um alvo comparando com CA.
+                            </div>
+                            <div class="ability">
+                                <strong>Contra-Ataque (Reação):</strong> Uma vez por rodada, teste oposto para atacar sem custo de PE.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-card">
+                        <h4>Medicina (INT)</h4>
+                        <div class="skill-abilities">
+                            <div class="ability">
+                                <strong>Primeiros Socorros (DT 20):</strong> Estabiliza alguém morrendo com ação padrão.
+                            </div>
+                            <div class="ability">
+                                <strong>Cuidados Prolongados (DT 20):</strong> No interlúdio, faz alguém curar o dobro de vida. Limitado por INT.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-card">
+                        <h4>Mirar (AGL)</h4>
+                        <div class="skill-abilities">
+                            <div class="ability">
+                                <strong>Atirar:</strong> Mesmo esquema de "ataque" em Lutar.
+                            </div>
+                            <div class="ability">
+                                <strong>Troca de Tiro (Teste Oposto):</strong> Mesmo esquema de "Contra-Ataque" para ataques à distância.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-card">
+                        <h4>Percepção (PRE)</h4>
+                        <div class="skill-abilities">
+                            <div class="ability">
+                                <strong>Procurar (DT Varia):</strong> Examina local tentando perceber pontos de interesse.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-card">
+                        <h4>Pilotar (AGL)</h4>
+                        <div class="skill-abilities">
+                            <div class="ability">
+                                <strong>Pilotagem (DT 20):</strong> Utiliza qualquer veículo terrestre.
+                            </div>
+                            <div class="ability">
+                                <strong>Navegar (DT 20):</strong> Lida bem com clima e águas do mar para viagem tranquila.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-card">
+                        <h4>Profissão (INT)</h4>
+                        <div class="skill-abilities">
+                            <div class="ability">
+                                Exercer sua função designada de forma especializada.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-card">
+                        <h4>Reflexo (AGL)</h4>
+                        <div class="skill-abilities">
+                            <div class="ability">
+                                <strong>Esquiva (Reação):</strong> Uma vez por rodada, soma valor de Reflexo na CA para um ataque.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-card">
+                        <h4>Saber Geral (INT)</h4>
+                        <div class="skill-abilities">
+                            <div class="ability">
+                                <strong>Tirar Dúvida (DT 20):</strong> Adquire informação sobre algo de senso comum do mundo.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-card">
+                        <h4>Sobrevivência (INT)</h4>
+                        <div class="skill-abilities">
+                            <div class="ability">
+                                Como Saber Gerais, mas exclusivamente para ambientes selvagens ou situações de sobrevivência.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-card">
+                        <h4>Tática (INT)</h4>
+                        <div class="skill-abilities">
+                            <div class="ability">
+                                <strong>Analisar (DT 20):</strong> Com ação de movimento, descobre vantagens no campo de batalha.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-card">
+                        <h4>Técnica (PRE)</h4>
+                        <div class="skill-abilities">
+                            <div class="ability">
+                                <strong>DT:</strong> Calculada como (8 + ½ Nível + Técnica)
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-card">
+                        <h4>Vontade (PRE)</h4>
+                        <div class="skill-abilities">
+                            <div class="ability">
+                                <strong>Resistir (Reação):</strong> Uma vez por rodada, usa valor de vontade como RD para dano mental.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Placeholder sections for other chapters -->
+        <section id="chapter3" class="section">
+            <div class="container">
+                <h2 class="chapter-title">Capítulo 3 – Poderes Gerais</h2>
+                <div class="coming-soon">
+                    <p>Em determinados níveis (5, 10, 15 e 20) os jogadores ganham o direito de escolher um poder geral da lista. Os jogadores também podem escolher não pegar Habilidades para poder ter poderes gerais.</p>
+                    
+                    <div class="powers-grid">
+                        <div class="power-card">
+                            <h4>Ação Rápida</h4>
+                            <p>Uma vez por rodada pode realizar algum tipo de ação como se fosse livre (excluindo ataques, conjurações e se mover).</p>
+                        </div>
+                        
+                        <div class="power-card">
+                            <h4>Agressivo</h4>
+                            <p>Recebe +1d6 de dano extra e pode ser escolhido até 3 vezes.</p>
+                        </div>
+                        
+                        <div class="power-card">
+                            <h4>Aliado</h4>
+                            <p>Pode escolher uma opção de Aliado no sistema de Aliados. Esse poder pode ser escolhido quantas vezes quiser.</p>
+                        </div>
+                        
+                        <div class="power-card">
+                            <h4>Casca Grossa</h4>
+                            <p>Ganha RD igual seu valor de VIG e +1 a cada 5 níveis na ficha. <em>Requisito: VIG 2.</em></p>
+                        </div>
+                        
+                        <div class="power-card">
+                            <h4>Certeiro</h4>
+                            <p>Recebe +2 de acerto passivo. Pode ser escolhido uma segunda vez a partir do nível 10 para +4.</p>
+                        </div>
+                        
+                        <div class="power-card">
+                            <h4>Defensivo</h4>
+                            <p>Ganha +2 na sua CA passiva. Pode ser escolhido novamente depois do nível 10 para +4.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="chapter4" class="section">
+            <div class="container">
+                <h2 class="chapter-title">Capítulo 4 – Equipamentos</h2>
+                <div class="coming-soon">
+                    <p>Sistema completo de equipamentos incluindo inventário, qualidade, armamentos, proteções e customizações.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="chapter5" class="section">
+            <div class="container">
+                <h2 class="chapter-title">Capítulo 5 – Habilidades</h2>
+                <div class="coming-soon">
+                    <p>As habilidades são seus poderes especiais e únicos. Sistema de custos, DT, aprimoramentos, passivas, marcas e ultimates.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="chapter6" class="section">
+            <div class="container">
+                <h2 class="chapter-title">Capítulo 6 – Aliados</h2>
+                <div class="coming-soon">
+                    <p>Sistema para invocadores de criaturas e companheiros. Efeitos de aliados como Amigável, Curandeiro, Destruidor, etc.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="chapter7" class="section">
+            <div class="container">
+                <h2 class="chapter-title">Capítulo 7 – Condições</h2>
+                <div class="coming-soon">
+                    <p>Condições positivas e negativas que afetam os personagens durante o jogo.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="chapter8" class="section">
+            <div class="container">
+                <h2 class="chapter-title">Capítulo 8 – Regras Gerais</h2>
+                <div class="coming-soon">
+                    <p>Regras sobre testes, combate, manobras, descanso, acúmulos, morrendo/enlouquecendo e dano massivo.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Sistema TCC v5.1 - TCC GROUP (SHIRO / DUH / YOTA)</p>
+            <p>Contato: TccGroup@gmail.com</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
